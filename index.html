@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Command Center · DrewMatt</title>
+<meta name="description" content="DrewMatt Landscaping Command Center">
+<meta name="theme-color" content="#347f13">
+<!-- Browser tab icon -->
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
+<!-- Phone home-screen icon (iPhone uses apple-touch-icon, Android uses the manifest) -->
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Command Center">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<script>
+  // The live Command Center (Apps Script web app, same link as always).
+  var APP_URL = "https://script.google.com/a/macros/drewmattlandscaping.com/s/AKfycbxfEaow_DJDQax9QM3p7_lYYPAh-X6-ko1Gh6FP2Kc8Dhoj_ORdoAkB8RkYcv8hFgwyaw/exec";
+
+  // Keeps task links working: command.drewmattlandscaping.com/?item=123 opens that task.
+  var q = location.search.replace(/([?&])stay\b[^&]*&?/, "$1").replace(/[?&]$/, "");
+  var TARGET = APP_URL + q + location.hash;
+
+  // Computers go straight to the app. Phones see this page the first time (to add the
+  // home-screen icon), then go straight to the app every time after "Open" was tapped once.
+  (function () {
+    var seen = false; try { seen = localStorage.getItem("cc-launch-seen") === "1"; } catch (e) {}
+    var touch = window.matchMedia && matchMedia("(pointer: coarse)").matches;
+    var stay = /[?&]stay\b/.test(location.search);
+    if (!stay && (!touch || seen)) location.replace(TARGET);
+  })();
+</script>
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;-webkit-text-size-adjust:100%}
+  body{min-height:100vh;min-height:100dvh;display:grid;place-items:center;background:#f4f7f2;color:#14191c;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;padding:24px 18px calc(24px + env(safe-area-inset-bottom))}
+  .card{background:#fff;border:1px solid #dfe5da;border-radius:20px;max-width:420px;width:100%;padding:28px 24px;text-align:center;box-shadow:0 10px 30px rgba(20,25,28,.06)}
+  img{width:170px;height:auto}
+  h1{font-size:24px;margin:14px 0 4px}
+  p{color:#4a555b;font-size:16px;line-height:1.5;margin:0 0 20px}
+  .go{display:flex;align-items:center;justify-content:center;min-height:52px;background:#347f13;color:#fff;text-decoration:none;border-radius:12px;font-weight:700;font-size:17px}
+  .go:active{opacity:.9}
+  .how{margin-top:22px;text-align:left;background:#f4f7f2;border-radius:12px;padding:14px 16px;font-size:15px;line-height:1.55;color:#14191c}
+  .how b{display:block;margin-bottom:4px}
+  .how ol{margin:6px 0 0;padding-left:20px}
+  .muted{font-size:13px;color:#5f6964;margin-top:16px}
+</style>
+</head>
+<body>
+  <main class="card">
+    <img src="/icon-512.png" alt="DrewMatt Landscaping">
+    <h1>Command Center</h1>
+    <p>Sign in with your @drewmattlandscaping.com Google account.</p>
+    <a class="go" id="go" href="#">Open Command Center</a>
+    <div class="how" id="ios" hidden>
+      <b>Add it to your iPhone home screen</b>
+      <ol><li>Tap <b style="display:inline">Share</b> ⬆ at the bottom of Safari</li><li>Tap <b style="display:inline">Add to Home Screen</b></li><li>Tap <b style="display:inline">Add</b></li></ol>
+    </div>
+    <div class="how" id="android" hidden>
+      <b>Add it to your Android home screen</b>
+      <ol><li>Tap <b style="display:inline">⋮</b> at the top right of Chrome</li><li>Tap <b style="display:inline">Add to Home screen</b></li><li>Tap <b style="display:inline">Add</b></li></ol>
+    </div>
+    <div class="muted">DrewMatt Landscaping team only</div>
+  </main>
+<script>
+  var go = document.getElementById("go");
+  go.href = TARGET;
+  go.addEventListener("click", function () { try { localStorage.setItem("cc-launch-seen", "1"); } catch (e) {} });
+  var ua = navigator.userAgent;
+  if (/iPhone|iPad|iPod/.test(ua)) document.getElementById("ios").hidden = false;
+  else if (/Android/.test(ua)) document.getElementById("android").hidden = false;
+</script>
+</body>
+</html>
